@@ -1,0 +1,18 @@
+{
+  "name": "Tunely",
+  "short_name": "Tunely",
+  "description": "Apple Music-inspired ad-free music player powered by YouTube Music with synced lyrics & Spotify import.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#fa243c",
+  "icons": [
+    {
+      "src": "/tunely-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
