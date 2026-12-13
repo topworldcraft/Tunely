@@ -1,6 +1,0 @@
-{
-  "name": "Tunely",
-  "description": "Ad-free Apple Music web experience powered by YouTube Music with word-synced animated lyrics, lossless DSP audio, and unlimited Spotify playlist import.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
