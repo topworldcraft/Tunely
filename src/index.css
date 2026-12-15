@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --tunely-accent: #fa243c;
+    --tunely-bg: #ffffff;
+    --tunely-surface: #f2f2f7;
+    --tunely-surface-elevated: #ffffff;
+    --tunely-border: rgba(0, 0, 0, 0.08);
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .dark {
+    --tunely-accent: #fa243c;
+    --tunely-bg: #000000;
+    --tunely-surface: #1c1c1e;
+    --tunely-surface-elevated: #2c2c2e;
+    --tunely-border: rgba(255, 255, 255, 0.1);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--tunely-bg);
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Hide scrollbars for Apple Music horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* iOS Safari edge-to-edge bottom safe area helpers */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Soft top/bottom fade for Apple Music / am-lyrics scroll stage */
+.mask-gradient {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+/* Soft edge fade for scrollable sidebar playlist list */
+.mask-scroll-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8px, #000 calc(100% - 14px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 8px, #000 calc(100% - 14px), transparent 100%);
+}
+
+/* Seamless thin Apple-style scrollbar for desktop panes */
+.seamless-scroll {
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(130, 130, 140, 0.24) transparent;
+}
+.seamless-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.seamless-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.seamless-scroll::-webkit-scrollbar-thumb {
+  background: rgba(130, 130, 140, 0.2);
+  border-radius: 9999px;
+}
+.seamless-scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(130, 130, 140, 0.42);
+}
+
+/* Apple Music animated blurred mesh drift for Now Playing */
+@keyframes meshDrift {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1.18) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.26) rotate(8deg);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1.18) rotate(0deg);
+  }
+}
+
+.animate-mesh-drift {
+  animation: meshDrift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mesh-drift {
+    animation: none;
+  }
+}
